@@ -82,7 +82,7 @@ public class CustomTCPTransportSenderNIO extends AbstractTransportSender {
                     return;
                 } else if (!sessionManager.hasSession(sessionId)) {
                     // Session ID provided but not found in the map
-                    handleException("Invalid session ID: " + sessionId, null);
+                    responseProcessor.processErrorResponse(msgContext, "Invalid session");
                     return;
                 }
                 // Get the session data
